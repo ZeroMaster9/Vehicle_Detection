@@ -16,14 +16,9 @@ weights_file_path = fullfile(script_directory, weights_file_name);
 % Load the YOLOv3 object detection network
 net = deepLearningDetector(config_file_path, weights_file_path);
 
-% Rest of your code for vehicle detection and segmentation goes here...
-
-
-% Load pre-trained YOLOv3 network
-net = deepLearningDetector('yolov3.cfg', 'yolov3.weights');
-
-% Read video file
-video = VideoReader('Case1.wmv');
+% Read video file (change this to the video you want to process)
+video_file_path = 'Case1.wmv';
+video = VideoReader(video_file_path);
 
 % Define ROI (region of interest)
 roi = [500 50 800 450];
@@ -50,9 +45,16 @@ while hasFrame(video)
         vehicle_gray = rgb2gray(vehicle_roi);
         vehicle_bw = imbinarize(vehicle_gray);
         vehicle_segmented = vehicle_roi .* uint8(vehicle_bw);
-        frame_roi(bbox(2):bbox(2)+bbox(4), bbox(1):bbox(1)+bbox(3), :) = vehicle_segmented;
+        % Write the segmented vehicle back at the same position, kept inside the frame
+        bbox = round(bbox);
+        r1 = max(bbox(2), 1);
+        c1 = max(bbox(1), 1);
+        r2 = min(r1 + size(vehicle_segmented, 1) - 1, size(frame_roi, 1));
+        c2 = min(c1 + size(vehicle_segmented, 2) - 1, size(frame_roi, 2));
+        frame_roi(r1:r2, c1:c2, :) = vehicle_segmented(1:(r2-r1+1), 1:(c2-c1+1), :);
     end
     
     % Show video frame with vehicle segmentation
     imshow(frame_roi);
+    drawnow;
 end

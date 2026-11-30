@@ -1,0 +1,5 @@
+# Large model and video files, download them separately (see README)
+yolov3.weights
+*.wmv
+*.mp4
+*.avi
