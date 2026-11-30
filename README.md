@@ -31,7 +31,7 @@ Detects and segments vehicles (cars, buses and trucks) in a live or recorded vid
 | --- | --- |
 | `AHMED_217380_Vehicle_Detection.m` | The detection and segmentation script |
 | `AHMED217380.docx` | Project report with a full explanation of the code |
-| `LICENSE` | Unlicense |
+| `LICENSE` | MIT |
 
 ## Notes
 
