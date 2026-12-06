@@ -1,6 +1,6 @@
 
 % Get the full path to the MATLAB script
-matlab_script_path = fullfile(pwd, 'AHMED_217380_Vehicle_Detection.m');
+matlab_script_path = fullfile(pwd, 'Vehicle_Detection.m');
 
 % Get the path to the directory containing the script
 script_directory = fileparts(matlab_script_path);
