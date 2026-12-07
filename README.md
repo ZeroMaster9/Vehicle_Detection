@@ -20,23 +20,18 @@ Detects and segments vehicles (cars, buses and trucks) in a live or recorded vid
 ## Setup
 
 1. Download `yolov3.cfg` and `yolov3.weights` from the [official YOLO page](https://pjreddie.com/darknet/yolo/).
-2. Put both files in the same folder as `AHMED_217380_Vehicle_Detection.m`.
+2. Put both files in the same folder as `Vehicle_Detection.m`.
 3. Put your video in the same folder, or set `video_file_path` at the top of the script (default: `Case1.wmv`).
 4. Change `roi = [x y width height]` if you want a different region of the frame.
-5. Run `AHMED_217380_Vehicle_Detection.m`.
+5. Run `Vehicle_Detection.m`.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `AHMED_217380_Vehicle_Detection.m` | The detection and segmentation script |
-| `AHMED217380.docx` | Project report with a full explanation of the code |
+| `Vehicle_Detection.m` | The detection and segmentation script |
 | `LICENSE` | MIT |
 
 ## Notes
 
 The weights file and the video are large and are not stored in this repository.
-
-## Author
-
-Ahmed Ramie
